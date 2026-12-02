@@ -70,7 +70,7 @@ def export(tk, agent_model: str, submitted_by: str = "", notes: str = "", harnes
             "score": rnd(r["score"], 6), "answer": json.loads(r["answer_json"] or "{}"),
             "edits": _edits(tk, r["sessions"]), "harness": r["harness"], "locked": bool(r["locked"]),
             "usage": {k: usage.get(k) for k in ("forward_passes", "tool_calls", "minutes", "turns",
-                                                "estimated_cost_usd", "stop") if k in usage},
+                                                "estimated_cost_usd", "stop", "provider") if k in usage},
             "transcript_sha256": hashlib.sha256(tpath.read_bytes()).hexdigest() if tpath.exists() else None,
         })
     return {"schema": SCHEMA, "bench": BENCH_VERSION, "toolkit_version": __version__,

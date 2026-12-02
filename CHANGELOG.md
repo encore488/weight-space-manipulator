@@ -5,11 +5,27 @@ newsletter summarises this file. Plans for upcoming versions are in [ROADMAP.md]
 
 ## Unreleased
 
-- Regenerating the tool reference keeps example IDs, timestamps, and challenge seeds stable.
+Ships as 0.4.0.
+
+### Added
+- **Any model, not just Claude:** `wsp agent run` and `wsp bench run` now work with OpenAI, Google Gemini,
+  OpenRouter (most other hosted models), local models through Ollama, and any OpenAI-compatible endpoint
+  (`--provider`, `--base-url`, `--api-key-env`). The tools, budgets, limits and transcripts are the same as for
+  Claude, and each run records its provider. `--price IN,OUT` enables the cost cap where a provider doesn't
+  report cost.
+- **For AI assistants:** `llms.txt` and `llms-full.txt` on the website, and `AGENTS.md` in the repository.
+- **MCP Registry listing:** `server.json` and an `mcp-name` line in the README. Releases now publish to the
+  official MCP Registry automatically, and `uvx wsp-toolkit` starts the MCP server.
+
+### Changed
+- Install from PyPI everywhere: `pip install "wsp-toolkit[agent]"`. The `[agent]` extra now includes the OpenAI
+  SDK.
+- Regenerating the tool reference keeps example IDs, timestamps, and challenge seeds stable (thanks
+  @Golden007-prog, #12).
 
 ## 0.3.0 (2026-11-15)
 
-The first release built for PyPI (`pip install wsp-toolkit` once it's published).
+The first release on PyPI.
 
 ### Added
 - **WSP Bench**: nine auto-scored challenges with seeded instances (read, diagnose, repair and write tasks), plus

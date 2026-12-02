@@ -39,7 +39,7 @@ dependencies = [
 hf = ["transformers>=4.45", "tokenizers>=0.15", "huggingface-hub>=0.23"]
 bench = ["pyarrow>=14", "huggingface-hub>=0.23"]
 pdf = ["reportlab>=4.0"]
-agent = ["anthropic>=2.7"]
+agent = ["anthropic>=2.7", "openai>=1.40"]
 video = ["playwright>=1.40", "imageio-ffmpeg>=0.5"]
 dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
 
@@ -54,6 +54,7 @@ Changelog = "https://github.com/encore488/weight-space-manipulator/blob/main/CHA
 [project.scripts]
 wsp = "wsp_toolkit.cli:main"
 wsp-mcp = "wsp_toolkit.mcp_server.server:main"
+wsp-toolkit = "wsp_toolkit.mcp_server.server:main"  # so `uvx wsp-toolkit` starts the MCP server
 
 [tool.setuptools.dynamic]
 version = { attr = "wsp_toolkit.__version__" }

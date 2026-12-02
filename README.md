@@ -1,5 +1,7 @@
 # WSP Toolkit
 
+<!-- mcp-name: io.github.encore488/wsp-toolkit -->
+
 **Let an AI agent read, debug and edit neural-network weights directly, and watch it do it.**
 
 Weight-space programming (WSP) means changing what a network does by reasoning about its weights, without gradient
@@ -13,7 +15,7 @@ by editing 0.016% of its weights. This toolkit turns that sandbox into something
 - **A web UI** (`wsp ui`) to watch sessions live, browse weights as heatmaps, and **approve or reject** every patch.
   Nothing can be exported without a human approval.
 - **WSP Bench**: nine auto-scored challenges with random seeded instances (read, diagnose, repair and *write*
-  tasks), an **API runner** (`wsp bench run`) for comparing models such as Claude Fable 5.2 under the same budgets,
+  tasks), an **API runner** (`wsp bench run`) for comparing models (Claude, OpenAI, Gemini, OpenRouter, local models via Ollama) under the same budgets,
   and a **public leaderboard** anyone can submit to: **https://encore488.github.io/weight-space-manipulator/**
 - **The Arena**: an animated, sci-fi replay of every run (live while the agent works), exportable as an MP4 for
   social posts: [`docs/arena.md`](https://github.com/encore488/weight-space-manipulator/blob/main/docs/arena.md).
@@ -33,13 +35,13 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 ```bash
-uv tool install "wsp-toolkit[agent] @ git+https://github.com/encore488/weight-space-manipulator"
+uv tool install "wsp-toolkit[agent]"
 ```
 
 or, with pip in a virtual environment:
 
 ```bash
-pip install "wsp-toolkit[agent] @ git+https://github.com/encore488/weight-space-manipulator"
+pip install "wsp-toolkit[agent]"
 ```
 
 On Linux without a GPU, install the CPU build of PyTorch first to avoid a multi-GB download:
@@ -68,15 +70,17 @@ Paste the printed prompt into Claude Code, then watch it work:
 wsp ui          # http://127.0.0.1:8765
 ```
 
-*Through the Anthropic API* (the model gets nothing but the toolkit's tools, which makes these the comparable numbers):
+*Through a model's API* (the model gets nothing but the toolkit's tools, which makes these the comparable numbers):
 
 ```bash
 export ANTHROPIC_API_KEY=...        # or: ant auth login
 wsp agent run fix-the-copier --model claude-fable-5-2
 ```
 
-The runner streams, caches prompts, stops at `--max-cost` (default $20, estimated) and saves a transcript. Use any
-Claude model ID with `--model`.
+Other models work the same way: OpenAI (`--model gpt-5`), Google (`--model gemini-3-pro`), anything on
+OpenRouter (`--model vendor/model`), or a local model through Ollama (`--model qwen3:8b --provider ollama`). The
+runner stops at `--max-cost` (default $20, estimated) and saves a transcript. Keys, prices and options:
+[`docs/agents.md`](https://github.com/encore488/weight-space-manipulator/blob/main/docs/agents.md).
 
 ## The Arena
 

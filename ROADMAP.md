@@ -6,11 +6,12 @@ welcome. Dates are targets, not promises. What actually shipped is in the [chang
 ## Now: foundations (November 2026)
 
 - [x] PyPI release workflow using trusted publishing
-- [ ] First release on PyPI, so the install becomes `pip install wsp-toolkit`
+- [x] First release on PyPI: `pip install wsp-toolkit`
 - [x] Contributor docs, issue templates, good first issues
-- [ ] **Any model, not just Claude:** runners for OpenAI, Google, OpenRouter (most other hosted models) and Ollama
+- [x] **Any model, not just Claude:** runners for OpenAI, Google, OpenRouter (most other hosted models) and Ollama
   (local open-weight models), with the same budgets, cost caps and transcripts
-- [ ] Agent-friendly docs: `llms.txt`, `AGENTS.md`, a Claude Code plugin, and listings in MCP registries
+- [x] Agent-friendly docs: `llms.txt`, `AGENTS.md`
+- [ ] A Claude Code plugin, and listings in MCP registries
 
 ## Next: play it in the browser (December 2026)
 

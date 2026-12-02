@@ -10,7 +10,7 @@
 </div>
 <div class="term" role="group" aria-label="Install and run in three commands">
 <div class="term-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">terminal</span><button type="button" data-copy="quick">Copy</button></div>
-<pre id="quick"><span class="ln">uv tool install "wsp-toolkit[agent] @ git+{{repo_url}}"</span>
+<pre id="quick"><span class="ln">uv tool install "wsp-toolkit[agent]"</span>
 <span class="ln">wsp challenge prepare</span>
 <span class="ln">wsp bench run --model claude-fable-5-2</span></pre>
 <div class="term-foot">Python 3.11+ · CPU is enough · <code>bench run</code> needs <code>ANTHROPIC_API_KEY</code>. New to <a href="https://docs.astral.sh/uv/">uv</a>? Open a new terminal after installing it.</div>
@@ -32,7 +32,7 @@
 <section class="section" id="start">
 <div class="sec-head"><div><p class="eyebrow">How it works</p><h2>From your laptop to the leaderboard</h2></div></div>
 <ol class="flow">
-<li><span class="f-n">01</span><h3>Run</h3><p>Your model works through the nine challenges via the Anthropic API, with only the toolkit's tools and fixed budgets, so numbers are comparable.</p><p class="hint"><code>wsp bench run --model &lt;id&gt;</code></p></li>
+<li><span class="f-n">01</span><h3>Run</h3><p>Your model works through the nine challenges via its API (Claude, OpenAI, Gemini, OpenRouter or a local model through Ollama), with only the toolkit's tools and fixed budgets, so numbers are comparable.</p><p class="hint"><code>wsp bench run --model &lt;id&gt;</code></p></li>
 <li><span class="f-n">02</span><h3>Export</h3><p>One JSON file with every run's seed, answer and edits.</p><p class="hint"><code>wsp leaderboard export --by you</code></p></li>
 <li><span class="f-n">03</span><h3>Re-score</h3><p>Paste it into the <a href="submit.html">submission form</a>. A GitHub Action rebuilds each instance from its seed, replays the edits and answers, and checks every score (±0.05).</p></li>
 <li><span class="f-n">04</span><h3>Listed</h3><p>Accepted entries join the board, and every build of this site re-scores them again, so the <span class="badge ok">re-scored</span> badge stays honest.</p></li>

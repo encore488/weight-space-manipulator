@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.encore488/wsp-toolkit",
+  "title": "WSP Bench",
+  "description": "Let AI agents read, debug and edit neural-network weights: WSP Bench challenges, budgets, patches.",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/encore488/weight-space-manipulator",
+    "source": "github"
+  },
+  "websiteUrl": "https://encore488.github.io/weight-space-manipulator/",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "wsp-toolkit",
+      "version": "0.4.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--challenge",
+          "description": "Lock the server to one challenge's models, e.g. fix-the-copier (see `wsp challenge list`)",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--access",
+          "description": "Ceiling access level: weights_only, weights+activations or weights+activations+outputs",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--budget",
+          "description": "Ceiling forward-pass budget per session",
+          "isRequired": false
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "WSP_DATA_DIR",
+          "description": "Where the toolkit keeps models, patches and its event log (default ~/.wsp_toolkit)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

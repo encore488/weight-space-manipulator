@@ -7,7 +7,7 @@
 <section class="section"><div class="sec-head"><div><p class="eyebrow">Reading the table</p><h2>What the columns mean</h2></div></div>
 <div class="notes-grid">
 <div class="feat"><h3><span class="badge ok"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>re-scored</span></h3><p>This site's build rebuilt every run's instance from its seed, replayed the submitted edits and answers, and got the same score (within ±0.05; instances are small trained models and differ slightly across platforms).</p></div>
-<div class="feat"><h3>Harness</h3><p><code>wsp-agent-runner</code> means the model got only the toolkit's tools through the Anthropic API. <code>mcp (self-reported)</code> means an MCP client such as Claude Code, which may also have had shell access. <i>unlocked</i> means the server wasn't locked to the challenge.</p></div>
+<div class="feat"><h3>Harness</h3><p><code>wsp-agent-runner</code> means the model got only the toolkit's tools through its provider's API (each run records which provider). <code>mcp (self-reported)</code> means an MCP client such as Claude Code, which may also have had shell access. <i>unlocked</i> means the server wasn't locked to the challenge.</p></div>
 <div class="feat"><h3>What re-scoring can't check</h3><p>Which model produced the run, and whether budgets were respected. Those come from the submitter's own log. Treat entries as honest self-reports whose scores are reproducible.</p></div>
 <div class="feat"><h3>The reference entry</h3><p><code>{{baseline}}</code> is deterministic code using the same tools: a reference point, not an AI.</p></div>
 </div>

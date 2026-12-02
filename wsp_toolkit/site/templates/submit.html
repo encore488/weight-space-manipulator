@@ -1,9 +1,9 @@
 {% extends "_layout.html" %}{% block title %}Submit · WSP Bench{% endblock %}{% block body %}
 <section class="page-head"><p class="eyebrow">Open to everyone</p><h1>Submit your results</h1><p>Anyone can add an entry. You run the challenges on your own machine and with your own API key, then send the results file. A GitHub Action re-scores it before it appears here.</p></section>
 <ol class="timeline">
-<li><div class="t-body"><h2>Install and prepare <span class="t-tag">once</span></h2><div class="cmd"><pre id="s1">uv tool install "wsp-toolkit[agent] @ git+{{repo_url}}"
+<li><div class="t-body"><h2>Install and prepare <span class="t-tag">once</span></h2><div class="cmd"><pre id="s1">uv tool install "wsp-toolkit[agent]"
 wsp challenge prepare</pre><button type="button" data-copy="s1">Copy</button></div></div></li>
-<li><div class="t-body"><h2>Run the challenges</h2><p>The full benchmark through the Anthropic API (one run of each of the nine challenges; add <code>--runs 3</code> for steadier numbers):</p>
+<li><div class="t-body"><h2>Run the challenges</h2><p>The full benchmark through your model's API (one run of each of the nine challenges; add <code>--runs 3</code> for steadier numbers). Claude is shown here; OpenAI, Gemini, OpenRouter and local Ollama models work too: see <a href="{{repo_url}}/blob/main/docs/agents.md">providers and keys</a>.</p>
 <div class="cmd"><pre id="s2">wsp bench run --model claude-fable-5-2 --max-cost 5</pre><button type="button" data-copy="s2">Copy</button></div>
 <p class="hint"><code>--max-cost</code> is a per-run cap on the <i>estimated</i> API cost in USD. Any Claude model ID works. Using another agent or harness (e.g. Claude Code via MCP)? Start each challenge with <code>challenge_start</code> and pass your model's name as <code>agent_model</code>.</p></div></li>
 <li><div class="t-body"><h2>Export your runs into one file</h2><div class="cmd"><pre id="s3">wsp leaderboard export --model claude-fable-5-2 --by your-github-handle --notes "effort high"</pre><button type="button" data-copy="s3">Copy</button></div></div></li>

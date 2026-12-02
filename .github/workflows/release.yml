@@ -4,6 +4,8 @@ name: release
 #   PyPI project name: wsp-toolkit · Owner: encore488 · Repository: weight-space-manipulator
 #   Workflow name: release.yml · Environment name: pypi
 # Then: GitHub -> Releases -> Draft a new release -> tag v<version in wsp_toolkit/__init__.py> -> Publish.
+# After PyPI, the same release lists the MCP server in the official MCP Registry (server.json, GitHub OIDC login:
+# no secret needed). The registry checks the `mcp-name:` line in the README that PyPI shows.
 # "Run workflow" (manual) builds and smoke-tests the package without publishing.
 on:
   release:
@@ -25,6 +27,16 @@ jobs:
         run: |
           v=$(python -c "import re, pathlib; print(re.search(r'__version__ = \"(.+?)\"', pathlib.Path('wsp_toolkit/__init__.py').read_text()).group(1))")
           if [ "v$v" != "$TAG" ]; then echo "release tag $TAG does not match package version v$v"; exit 1; fi
+      - name: server.json matches the package version
+        run: |
+          python - <<'PY'
+          import json, re, pathlib
+          v = re.search(r'__version__ = "(.+?)"', pathlib.Path("wsp_toolkit/__init__.py").read_text()).group(1)
+          s = json.loads(pathlib.Path("server.json").read_text())
+          bad = [x for x in [s["version"]] + [p["version"] for p in s["packages"]] if x != v]
+          assert not bad, f"server.json versions {bad} != package version {v}"
+          assert f"mcp-name: {s['name']}" in pathlib.Path("README.md").read_text(), "README lacks the mcp-name line"
+          PY
       - run: pip install build twine
       - run: python -m build
       - run: twine check dist/*
@@ -50,3 +62,28 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: dist, path: dist/}
       - uses: pypa/gh-action-pypi-publish@release/v1
+  mcp-registry:
+    needs: publish
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # GitHub OIDC login to the MCP Registry
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1   # pinned on purpose; bump deliberately
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait until PyPI serves this version
+        run: |
+          v=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          for i in $(seq 1 30); do
+            curl -sf "https://pypi.org/pypi/wsp-toolkit/$v/json" > /dev/null && exit 0
+            sleep 10
+          done
+          echo "wsp-toolkit $v is not on PyPI yet"; exit 1
+      - name: Install mcp-publisher
+        run: |
+          os=$(uname -s | tr '[:upper:]' '[:lower:]'); arch=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+          curl -sfL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_${os}_${arch}.tar.gz" | tar xz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
